@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi IA — Plan de estudio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1><span class="icon">&#129504;</span> Mi IA</h1>
+    <p>Crear un modelo de lenguaje desde cero</p>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav"></nav>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Top progress bar -->
+  <div class="top-bar">
+    <div class="progress-label">
+      <strong id="progress-pct">0%</strong>
+      <span id="progress-detail">0 de 0 tareas completadas</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ============ OVERVIEW ============ -->
+    <div class="section active" id="section-overview">
+      <h2 class="section-title">Plan de estudio</h2>
+      <p class="section-subtitle">8-10 semanas &middot; 2-3 h/dia &middot; Objetivo: construir un GPT desde cero</p>
+
+      <div class="overview-grid">
+        <div class="overview-card" onclick="navigateTo('dia1')">
+          <h3>Fase 1 &mdash; Mates visuales</h3>
+          <p>Semana 1 &middot; Algebra lineal, calculo, probabilidad</p>
+          <div class="phase-bar"><div class="phase-bar-fill" data-phase="fase1" style="width:0%"></div></div>
+          <span class="overview-pct" data-phase="fase1" style="font-size:.72rem;color:var(--text-muted)">0%</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('sem2')">
+          <h3>Fase 2 &mdash; Karpathy</h3>
+          <p>Semanas 2-5 &middot; Redes neuronales desde cero</p>
+          <div class="phase-bar"><div class="phase-bar-fill" data-phase="fase2" style="width:0%"></div></div>
+          <span class="overview-pct" data-phase="fase2" style="font-size:.72rem;color:var(--text-muted)">0%</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('teoria')">
+          <h3>Fase 3 &mdash; Teoria</h3>
+          <p>Semana 6 &middot; Papers y lecturas</p>
+          <div class="phase-bar"><div class="phase-bar-fill" data-phase="fase3" style="width:0%"></div></div>
+          <span class="overview-pct" data-phase="fase3" style="font-size:.72rem;color:var(--text-muted)">0%</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('pytorch')">
+          <h3>Fase 4 &mdash; PyTorch</h3>
+          <p>Semanas 7-8 &middot; Framework y experimentos</p>
+          <div class="phase-bar"><div class="phase-bar-fill" data-phase="fase4" style="width:0%"></div></div>
+          <span class="overview-pct" data-phase="fase4" style="font-size:.72rem;color:var(--text-muted)">0%</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('proyecto')">
+          <h3>Fase 5 &mdash; Proyecto</h3>
+          <p>Semanas 9-10 &middot; Tu propio modelo</p>
+          <div class="phase-bar"><div class="phase-bar-fill" data-phase="fase5" style="width:0%"></div></div>
+          <span class="overview-pct" data-phase="fase5" style="font-size:.72rem;color:var(--text-muted)">0%</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:28px">
+        <h3 class="card-title"><span class="card-icon">&#128218;</span> Recursos de referencia</h3>
+        <table class="ref-table">
+          <thead><tr><th>Recurso</th><th>Tipo</th><th>Para que</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.youtube.com/c/3blue1brown" target="_blank">3Blue1Brown</a></td><td>YouTube</td><td>Intuicion matematica</td></tr>
+            <tr><td><a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" target="_blank">Karpathy "Zero to Hero"</a></td><td>YouTube + codigo</td><td>Construir desde cero</td></tr>
+            <tr><td><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank">Jay Alammar blog</a></td><td>Blog visual</td><td>Entender attention</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/1706.03762" target="_blank">Attention Is All You Need</a></td><td>Paper</td><td>La fuente original</td></tr>
+            <tr><td><a href="https://fleuret.org/francois/lbdl.html" target="_blank">The Little Book of DL</a></td><td>PDF/libro</td><td>Referencia teorica compacta</td></tr>
+            <tr><td><a href="https://d2l.ai" target="_blank">Dive into Deep Learning</a></td><td>Libro online</td><td>Profundizar con codigo</td></tr>
+            <tr><td><a href="https://github.com/karpathy/nanoGPT" target="_blank">nanoGPT</a></td><td>GitHub</td><td>Codigo de referencia</td></tr>
+            <tr><td><a href="https://www.youtube.com/@statquest" target="_blank">StatQuest</a></td><td>YouTube</td><td>Estadistica/probabilidad clara</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#128161;</span> Consejos</h3>
+        <ul class="advice-list">
+          <li><strong>No avances sin entender.</strong> Es mejor repetir un video que pasar al siguiente sin pillar el concepto.</li>
+          <li><strong>Escribe codigo.</strong> Ver un video &ne; entenderlo. Replicar el codigo a mano = entenderlo.</li>
+          <li><strong>Toma notas de lo que te sorprende.</strong> Las sorpresas son donde esta el aprendizaje real.</li>
+          <li><strong>No te obsesiones con las mates.</strong> Con la intuicion visual de 3Blue1Brown es suficiente para empezar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ DIA 1 ============ -->
+    <div class="section" id="section-dia1">
+      <h2 class="section-title">Dia 1 &mdash; Algebra lineal visual (parte 1)</h2>
+      <p class="section-subtitle">Fase 1 &middot; Matematicas visuales</p>
+      <div class="section-meta">
+        <span class="meta-badge">&#9201; 2.5-3 h</span>
+        <span class="meta-badge">&#127916; 6 videos</span>
+        <span class="meta-badge">&#128187; 5 ejercicios</span>
+        <span class="meta-badge">&#9997;&#65039; 9 preguntas de examen</span>
+      </div>
+
+      <!-- Bloque 1: Videos -->
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Bloque 1 &mdash; Videos (1 h 40 min)</h3>
+        <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:14px">
+          6 capitulos de <em>Essence of Linear Algebra</em> de 3Blue1Brown. Pausa cuando algo no cuadre.
+        </p>
+        <div class="tip"><strong>Consejo:</strong> Estan en ingles con subtitulos en espanol. Intenta en ingles &mdash; la terminologia tecnica te servira con papers y codigo.</div>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" data-key="d1-v1">
+            <div class="check-label">
+              <strong>Cap 1:</strong> Vectors, what even are they?
+              <div class="check-detail">~10 min &middot; <a href="https://www.youtube.com/watch?v=fNk_zzaMoSs" target="_blank">Ver video</a></div>
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-v2">
+            <div class="check-label">
+              <strong>Cap 2:</strong> Linear combinations, span, and basis vectors
+              <div class="check-detail">~10 min &middot; <a href="https://www.youtube.com/watch?v=k7RM-ot2NWY" target="_blank">Ver video</a></div>
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-v3">
+            <div class="check-label">
+              <strong>Cap 3:</strong> Linear transformations and matrices
+              <div class="check-detail">~10 min &middot; <a href="https://www.youtube.com/watch?v=kYB8IZa5AuE" target="_blank">Ver video</a></div>
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-v4">
+            <div class="check-label">
+              <strong>Cap 4:</strong> Matrix multiplication as composition
+              <div class="check-detail">~10 min &middot; <a href="https://www.youtube.com/watch?v=XkY2DOUCWMU" target="_blank">Ver video</a></div>
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-v5">
+            <div class="check-label">
+              <strong>Cap 5:</strong> Three-dimensional linear transformations
+              <div class="check-detail">~5 min &middot; <a href="https://www.youtube.com/watch?v=rHLEWRxRGiM" target="_blank">Ver video</a></div>
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-v6">
+            <div class="check-label">
+              <strong>Cap 6:</strong> The determinant
+              <div class="check-detail">~10 min &middot; <a href="https://www.youtube.com/watch?v=Ip3X9LOh2dk" target="_blank">Ver video</a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bloque 2: Codigo -->
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#128187;</span> Bloque 2 &mdash; Practica con codigo (45 min)</h3>
+        <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:14px">
+          Abre un notebook o script Python. El objetivo es tocar con las manos lo que has visto en los videos.
+        </p>
+
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" data-key="d1-e1">
+            <div class="check-label">
+              <strong>Ejercicio 1:</strong> Vectores &mdash; crea dos vectores 2D y visualiza su suma
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-e2">
+            <div class="check-label">
+              <strong>Ejercicio 2:</strong> Combinaciones lineales &mdash; expresa [7, 5] como combinacion lineal de v1 y v2
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-e3">
+            <div class="check-label">
+              <strong>Ejercicio 3:</strong> Transformaciones lineales &mdash; aplica rotacion 90&deg; a vectores
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-e4">
+            <div class="check-label">
+              <strong>Ejercicio 4:</strong> Composicion de matrices &mdash; escalar + rotar vs rotar + escalar
+            </div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-e5">
+            <div class="check-label">
+              <strong>Ejercicio 5:</strong> Determinante &mdash; calcula e interpreta geometricamente
+            </div>
+          </li>
+        </ul>
+
+        <div class="code-block-wrapper">
+          <button class="copy-btn">Copiar</button>
+          <pre class="code-block"><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># --- Ejercicio 1: Vectores ---</span>
+v1 = np.array([<span class="num">2</span>, <span class="num">3</span>])
+v2 = np.array([<span class="num">-1</span>, <span class="num">1</span>])
+<span class="cm"># Cuanto vale v1 + v2? Calculalo a mano primero, luego verifica.</span>
+
+<span class="cm"># --- Ejercicio 2: Combinaciones lineales ---</span>
+<span class="cm"># Encuentra a y b tal que: a * v1 + b * v2 = [7, 5]</span>
+<span class="cm"># Pista: plantea el sistema de ecuaciones y resuelvelo a mano.</span>
+
+<span class="cm"># --- Ejercicio 3: Transformaciones lineales ---</span>
+rotacion = np.array([[<span class="num">0</span>, <span class="num">-1</span>],
+                      [<span class="num">1</span>,  <span class="num">0</span>]])
+resultado = rotacion @ np.array([<span class="num">1</span>, <span class="num">0</span>])
+<span class="built">print</span>(<span class="str">f"[1, 0] rotado 90deg: {resultado}"</span>)
+<span class="cm"># Ahora aplica a [3, 2]. Predice el resultado antes de ejecutar.</span>
+
+<span class="cm"># --- Ejercicio 4: Composicion de matrices ---</span>
+escalar = np.array([[<span class="num">2</span>, <span class="num">0</span>],
+                     [<span class="num">0</span>, <span class="num">2</span>]])
+compuesta_1 = rotacion @ escalar
+compuesta_2 = escalar @ rotacion
+<span class="built">print</span>(<span class="str">f"Rotar luego escalar:\n{compuesta_1}"</span>)
+<span class="built">print</span>(<span class="str">f"Escalar luego rotar:\n{compuesta_2}"</span>)
+<span class="cm"># Son iguales? Por que si o por que no?</span>
+
+<span class="cm"># --- Ejercicio 5: Determinante ---</span>
+A = np.array([[<span class="num">3</span>, <span class="num">0</span>],
+              [<span class="num">0</span>, <span class="num">2</span>]])
+B = np.array([[<span class="num">1</span>, <span class="num">2</span>],
+              [<span class="num">2</span>, <span class="num">4</span>]])
+C = np.array([[<span class="num">-1</span>, <span class="num">0</span>],
+              [<span class="num">0</span>,  <span class="num">1</span>]])
+<span class="built">print</span>(<span class="str">f"det(A) = {np.linalg.det(A)}"</span>)
+<span class="built">print</span>(<span class="str">f"det(B) = {np.linalg.det(B)}"</span>)
+<span class="built">print</span>(<span class="str">f"det(C) = {np.linalg.det(C)}"</span>)</pre>
+        </div>
+      </div>
+
+      <!-- Bloque 3: Reflexion -->
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#9997;&#65039;</span> Bloque 3 &mdash; Reflexion rapida (15 min)</h3>
+        <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:14px">
+          Escribe con tus palabras. No busques la respuesta &ldquo;correcta&rdquo;, escribe lo que entiendes.
+        </p>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" data-key="d1-r1">
+            <div class="check-label">Que es realmente una matriz? (No la definicion formal, sino que <em>hace</em>)</div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-r2">
+            <div class="check-label">Por que multiplicar matrices = componer transformaciones?</div>
+          </li>
+          <li>
+            <input type="checkbox" data-key="d1-r3">
+            <div class="check-label">Que te dice el determinante sobre una transformacion?</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Conexion con IA -->
+      <div class="connection-box">
+        <h4>&#129520; Conexion con IA</h4>
+        <ul>
+          <li>Los <strong>vectores</strong> son como se representan las palabras (embeddings)</li>
+          <li>Las <strong>matrices</strong> son los &ldquo;pesos&rdquo; de la red &mdash; cada capa es una transformacion lineal</li>
+          <li>La <strong>multiplicacion matricial</strong> es literalmente lo que pasa cuando un dato atraviesa una capa</li>
+          <li>El <strong>determinante</strong> te dice si una transformacion pierde informacion (det &asymp; 0 = problemas)</li>
+        </ul>
+      </div>
+
+      <!-- Examen del dia -->
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127891;</span> Examen del dia</h3>
+        <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:18px">
+          Responde sin mirar los videos ni el codigo. Cuando termines, revela las respuestas.
+        </p>
+
+        <div class="quiz-question">
+          <h4>P1. Conceptual</h4>
+          <p>Un vector [3, 2] en 2D &mdash; que dos cosas puede representar geometricamente?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">Una flecha desde el origen hasta el punto (3,2), O las coordenadas del punto (3,2). Ambas representaciones son validas y equivalentes.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P2. Conceptual</h4>
+          <p>Si los vectores base son i&#770; = [1, 0] y j&#770; = [0, 1], que significa que un conjunto de vectores &ldquo;genera&rdquo; (span) todo R&sup2;?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">Que cualquier vector en el plano 2D se puede escribir como combinacion lineal de esos vectores (a&middot;v1 + b&middot;v2 para algun a, b). Si dos vectores no son paralelos, generan todo R&sup2;.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P3. Conceptual</h4>
+          <p>La matriz [[2, 0], [0, 3]] &mdash; sin calcular nada, describe con palabras que le hace al espacio.</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">Estira el eje X por factor 2 y el eje Y por factor 3. Es un escalado no uniforme.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P4. Conceptual</h4>
+          <p>En que se diferencia multiplicar matrices de multiplicar numeros?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">La multiplicacion de matrices NO es conmutativa: A&times;B &ne; B&times;A en general. Porque componer transformaciones depende del orden.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P5. Conceptual</h4>
+          <p>Que significa geometricamente que el determinante de una matriz sea 0?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">La transformacion aplasta el espacio a una dimension menor (un plano 2D se convierte en una linea). Se pierde informacion &mdash; no se puede invertir.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P6. Calculo rapido</h4>
+          <p>Calcula a mano: [[1, 2], [3, 4]] &times; [5, 6] = ?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">[1&times;5 + 2&times;6, 3&times;5 + 4&times;6] = [17, 39]</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P7. Calculo rapido</h4>
+          <p>Determinante de [[4, 3], [2, 1]] = ?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">4&times;1 - 3&times;2 = 4 - 6 = -2. El signo negativo indica que la transformacion invierte la orientacion.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P8. Calculo rapido</h4>
+          <p>Si aplicas la transformacion [[0, 1], [1, 0]] al vector [3, 7], que obtienes? Que hace esta transformacion?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">[7, 3]. Esta transformacion intercambia las coordenadas x e y &mdash; es una reflexion respecto a la diagonal y = x.</div>
+        </div>
+
+        <div class="quiz-question">
+          <h4>P9. Conexion con IA</h4>
+          <p>En una red neuronal, una capa densa multiplica el vector de entrada por una matriz de pesos. Que le esta haciendo esa capa a los datos, geometricamente hablando?</p>
+          <button class="reveal-btn">Ver respuesta</button>
+          <div class="quiz-answer">Le esta aplicando una transformacion lineal: rotando, escalando, reflejando o combinando estas operaciones en un espacio de alta dimension. Cada capa &ldquo;reubica&rdquo; los datos para que los patrones sean mas faciles de identificar.</div>
+        </div>
+      </div>
+
+      <div class="tip"><strong>Siguiente:</strong> Manana &mdash; capitulos 7-11 (espacios vectoriales, dot product, cross product) y la conexion con IA se hara mas fuerte.</div>
+    </div>
+
+    <!-- ============ ALGEBRA LINEAL (serie completa) ============ -->
+    <div class="section" id="section-algebra">
+      <h2 class="section-title">Algebra lineal &mdash; Serie completa</h2>
+      <p class="section-subtitle">Fase 1 &middot; 3Blue1Brown &ldquo;Essence of Linear Algebra&rdquo;</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Videos restantes (caps 7-16)</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="al-v7"><div class="check-label"><strong>Cap 7:</strong> Inverse matrices, column space and null space <div class="check-detail"><a href="https://www.youtube.com/watch?v=uQhTuRlWMxw" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v8"><div class="check-label"><strong>Cap 8:</strong> Nonsquare matrices <div class="check-detail"><a href="https://www.youtube.com/watch?v=v8VSDg_WQlA" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v9"><div class="check-label"><strong>Cap 9:</strong> Dot products and duality <div class="check-detail"><a href="https://www.youtube.com/watch?v=LyGKycYT2v0" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v10"><div class="check-label"><strong>Cap 10:</strong> Cross products <div class="check-detail"><a href="https://www.youtube.com/watch?v=eu6i7WJeinw" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v11"><div class="check-label"><strong>Cap 11:</strong> Cross products in the light of linear transformations <div class="check-detail"><a href="https://www.youtube.com/watch?v=BaM7OCEm3G0" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v12"><div class="check-label"><strong>Cap 12:</strong> Cramer's rule <div class="check-detail"><a href="https://www.youtube.com/watch?v=jBsC34PxzoM" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v13"><div class="check-label"><strong>Cap 13:</strong> Change of basis <div class="check-detail"><a href="https://www.youtube.com/watch?v=P2LTAUO1TdA" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v14"><div class="check-label"><strong>Cap 14:</strong> Eigenvectors and eigenvalues <div class="check-detail"><a href="https://www.youtube.com/watch?v=PFDu9oVAE-g" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v15"><div class="check-label"><strong>Cap 15:</strong> A quick trick for computing eigenvalues <div class="check-detail"><a href="https://www.youtube.com/watch?v=e50Bj7jn9IQ" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="al-v16"><div class="check-label"><strong>Cap 16:</strong> Abstract vector spaces <div class="check-detail"><a href="https://www.youtube.com/watch?v=TgKwz5Ikpc8" target="_blank">Ver video</a></div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ CALCULO ============ -->
+    <div class="section" id="section-calculo">
+      <h2 class="section-title">Calculo</h2>
+      <p class="section-subtitle">Fase 1 &middot; 3Blue1Brown &ldquo;Essence of Calculus&rdquo; (caps 1-7)</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Videos</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="calc-v1"><div class="check-label"><strong>Cap 1:</strong> The essence of calculus <div class="check-detail"><a href="https://www.youtube.com/watch?v=WUvTyaaNkzM" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="calc-v2"><div class="check-label"><strong>Cap 2:</strong> The paradox of the derivative <div class="check-detail"><a href="https://www.youtube.com/watch?v=9vKqVkMQHKk" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="calc-v3"><div class="check-label"><strong>Cap 3:</strong> Derivative formulas through geometry <div class="check-detail"><a href="https://www.youtube.com/watch?v=S0_qX4VJhMQ" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="calc-v4"><div class="check-label"><strong>Cap 4:</strong> Visualizing the chain rule and product rule <div class="check-detail"><a href="https://www.youtube.com/watch?v=YG15m2VwSjA" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="calc-v5"><div class="check-label"><strong>Cap 5:</strong> What's so special about Euler's number e? <div class="check-detail"><a href="https://www.youtube.com/watch?v=m2MIpDrF7Es" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="calc-v6"><div class="check-label"><strong>Cap 6:</strong> Implicit differentiation <div class="check-detail"><a href="https://www.youtube.com/watch?v=qb40J4N1fa4" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="calc-v7"><div class="check-label"><strong>Cap 7:</strong> Limits <div class="check-detail"><a href="https://www.youtube.com/watch?v=kfF40MiS7zA" target="_blank">Ver video</a></div></div></li>
+        </ul>
+      </div>
+      <div class="connection-box">
+        <h4>&#129520; Conexion con IA</h4>
+        <ul>
+          <li><strong>Derivadas</strong> &mdash; backpropagation es derivar la funcion de error respecto a cada peso</li>
+          <li><strong>Regla de la cadena</strong> &mdash; es literalmente el mecanismo de backprop</li>
+          <li><strong>Gradientes</strong> &mdash; indican en que direccion ajustar los pesos para reducir el error</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ PROBABILIDAD ============ -->
+    <div class="section" id="section-probabilidad">
+      <h2 class="section-title">Probabilidad basica</h2>
+      <p class="section-subtitle">Fase 1 &middot; StatQuest</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Videos</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="prob-v1"><div class="check-label"><strong>Probability vs Likelihood</strong> <div class="check-detail"><a href="https://www.youtube.com/@statquest" target="_blank">StatQuest</a></div></div></li>
+          <li><input type="checkbox" data-key="prob-v2"><div class="check-label"><strong>Maximum Likelihood</strong> <div class="check-detail"><a href="https://www.youtube.com/@statquest" target="_blank">StatQuest</a></div></div></li>
+          <li><input type="checkbox" data-key="prob-v3"><div class="check-label"><strong>Cross Entropy</strong> <div class="check-detail"><a href="https://www.youtube.com/@statquest" target="_blank">StatQuest</a></div></div></li>
+        </ul>
+      </div>
+      <div class="connection-box">
+        <h4>&#129520; Conexion con IA</h4>
+        <ul>
+          <li><strong>Softmax</strong> &mdash; convierte logits en probabilidades</li>
+          <li><strong>Cross entropy</strong> &mdash; la funcion de perdida mas comun en modelos de lenguaje</li>
+          <li><strong>Maximum likelihood</strong> &mdash; asi se entrenan los modelos (maximizar la probabilidad de los datos)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ FASE 2: SEMANAS 2-5 ============ -->
+    <div class="section" id="section-sem2">
+      <h2 class="section-title">Semana 2 &mdash; Backprop y micrograd</h2>
+      <p class="section-subtitle">Fase 2 &middot; Karpathy "Zero to Hero"</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Contenido</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="s2-v1"><div class="check-label"><strong>Video 1:</strong> The spelled-out intro to neural networks and backpropagation <div class="check-detail">~2.5h &middot; <a href="https://www.youtube.com/watch?v=VMj-3S1tku0" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="s2-e1"><div class="check-label"><strong>Ejercicio:</strong> Replica micrograd sin mirar el codigo <div class="check-detail"><a href="https://github.com/karpathy/micrograd" target="_blank">Repo micrograd</a></div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section" id="section-sem3">
+      <h2 class="section-title">Semana 3 &mdash; Makemore parte 1-2</h2>
+      <p class="section-subtitle">Fase 2 &middot; Karpathy "Zero to Hero"</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Contenido</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="s3-v2"><div class="check-label"><strong>Video 2:</strong> Building makemore &mdash; bigramas y conteo de frecuencias <div class="check-detail"><a href="https://www.youtube.com/watch?v=PaCmpygFfXo" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="s3-v3"><div class="check-label"><strong>Video 3:</strong> Building makemore Part 2: MLP <div class="check-detail"><a href="https://www.youtube.com/watch?v=TCH_1BHY58I" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="s3-e1"><div class="check-label"><strong>Ejercicio:</strong> Entrena makemore con nombres en espanol</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section" id="section-sem4">
+      <h2 class="section-title">Semana 4 &mdash; Makemore parte 3-5</h2>
+      <p class="section-subtitle">Fase 2 &middot; Karpathy "Zero to Hero"</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Contenido</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="s4-v4"><div class="check-label"><strong>Video 4:</strong> Activations &amp; Gradients, BatchNorm <div class="check-detail"><a href="https://www.youtube.com/watch?v=P6sfmUTpUmc" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="s4-v5"><div class="check-label"><strong>Video 5:</strong> Becoming a Backprop Ninja <div class="check-detail"><a href="https://www.youtube.com/watch?v=q8SA3rM6ckI" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="s4-v6"><div class="check-label"><strong>Video 6:</strong> Building a WaveNet <div class="check-detail"><a href="https://www.youtube.com/watch?v=t3YJ5hKiMQ0" target="_blank">Ver video</a></div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section" id="section-sem5">
+      <h2 class="section-title">Semana 5 &mdash; El Transformer</h2>
+      <p class="section-subtitle">Fase 2 &middot; El evento principal</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127916;</span> Contenido</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="s5-v7"><div class="check-label"><strong>Video 7:</strong> Let's build GPT: from scratch, in code, spelled out <div class="check-detail">~2h &middot; <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank">Ver video</a></div></div></li>
+          <li><input type="checkbox" data-key="s5-e1"><div class="check-label"><strong>Ejercicio:</strong> Entrenar con Shakespeare, luego cambiar dataset <div class="check-detail"><a href="https://github.com/karpathy/nanoGPT" target="_blank">Repo nanoGPT</a></div></div></li>
+          <li><input type="checkbox" data-key="s5-e2"><div class="check-label"><strong>Lectura:</strong> Clonar nanoGPT, leer y entender cada archivo</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ FASE 3 ============ -->
+    <div class="section" id="section-teoria">
+      <h2 class="section-title">Refuerzo teorico</h2>
+      <p class="section-subtitle">Fase 3 &middot; Semana 6 &middot; Papers y lecturas</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#128214;</span> Lecturas</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="t-r1"><div class="check-label"><strong>The Illustrated Transformer</strong> &mdash; Jay Alammar <div class="check-detail"><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank">Leer</a></div></div></li>
+          <li><input type="checkbox" data-key="t-r2"><div class="check-label"><strong>The Illustrated GPT-2</strong> &mdash; Jay Alammar <div class="check-detail"><a href="https://jalammar.github.io/illustrated-gpt2/" target="_blank">Leer</a></div></div></li>
+          <li><input type="checkbox" data-key="t-r3"><div class="check-label"><strong>Attention Is All You Need</strong> &mdash; Vaswani et al., 2017 <div class="check-detail"><a href="https://arxiv.org/abs/1706.03762" target="_blank">Paper</a></div></div></li>
+          <li><input type="checkbox" data-key="t-r4"><div class="check-label"><strong>The Little Book of Deep Learning</strong> &mdash; Francois Fleuret <div class="check-detail">170 pags &middot; <a href="https://fleuret.org/francois/lbdl.html" target="_blank">PDF gratis</a></div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ FASE 4 ============ -->
+    <div class="section" id="section-pytorch">
+      <h2 class="section-title">PyTorch y experimentacion</h2>
+      <p class="section-subtitle">Fase 4 &middot; Semanas 7-8</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#128295;</span> Tareas</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="pt-t1"><div class="check-label"><strong>Tutorial oficial:</strong> Learn the Basics <div class="check-detail"><a href="https://pytorch.org/tutorials/beginner/basics/intro.html" target="_blank">pytorch.org</a></div></div></li>
+          <li><input type="checkbox" data-key="pt-t2"><div class="check-label"><strong>Reimplementar:</strong> Tu GPT de nanoGPT usando PyTorch idiomatico</div></li>
+          <li><input type="checkbox" data-key="pt-t3"><div class="check-label"><strong>Experimento:</strong> Cambiar hiperparametros (capas, heads, LR, context length)</div></li>
+          <li><input type="checkbox" data-key="pt-t4"><div class="check-label"><strong>Experimento:</strong> Entrenar con distintos datasets (codigo Python, letras, textos en espanol)</div></li>
+          <li><input type="checkbox" data-key="pt-t5"><div class="check-label"><strong>Experimento:</strong> Entrenar tu propio tokenizer con SentencePiece</div></li>
+          <li><input type="checkbox" data-key="pt-t6"><div class="check-label"><strong>Evaluar:</strong> Medir y comparar resultados (loss, calidad del texto generado)</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ FASE 5 ============ -->
+    <div class="section" id="section-proyecto">
+      <h2 class="section-title">Proyecto propio</h2>
+      <p class="section-subtitle">Fase 5 &middot; Semanas 9-10</p>
+      <div class="card">
+        <h3 class="card-title"><span class="card-icon">&#127919;</span> Hitos</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="pj-t1"><div class="check-label"><strong>Elegir</strong> un dominio que te motive</div></li>
+          <li><input type="checkbox" data-key="pj-t2"><div class="check-label"><strong>Recopilar</strong> y curar un dataset</div></li>
+          <li><input type="checkbox" data-key="pj-t3"><div class="check-label"><strong>Disenar</strong> la arquitectura (tamano, tokenizer, hiperparametros)</div></li>
+          <li><input type="checkbox" data-key="pj-t4"><div class="check-label"><strong>Entrenar,</strong> evaluar, iterar</div></li>
+          <li><input type="checkbox" data-key="pj-t5"><div class="check-label"><strong>Documentar</strong> lo aprendido</div></li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<button class="mobile-toggle" id="mobile-toggle">&#9776;</button>
+
+<script src="app.js"></script>
+</body>
+</html>
